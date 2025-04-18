@@ -1,8 +1,9 @@
+require("dotenv").config();
 const express = require("express");
 const Stripe = require("stripe");
 const router = express.Router();
-require("dotenv").config();
-const stripe = Stripe(process.env.STRIPE_SECRET_KEY); //🔒 使用 .env 較安全 (secret_key)
+
+const stripe = Stripe("REDACTED"); //🔒 使用 .env 較安全 (secret_key)
 
 router.post("/create-checkout-session", async (req, res) => {
 	const { items } = req.body;
