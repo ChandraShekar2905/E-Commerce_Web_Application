@@ -1,51 +1,101 @@
-# Project Title
+# E-Course Web Application
 
-Modern Jewelry Shop
-
-## Table of Contents
-
-1. [Introduction](#introduction)
+## Overview
+This project is a full-stack web application with a **React.js frontend** and a **Node.js/Express backend**.  
+It provides a complete user journey from signup and login to shopping, checkout, and order management, all while maintaining a clean and responsive user interface.
 
 ---
 
-## Introduction
+## Features
+- **Authentication**
+  - User login and signup functionality.
+  - Secure authentication logic handled by backend.
 
-This website is an e-commerce platform where customers can buy a variety of jewlry and diamonds, including gold and silver rings, necklaces, bracelets and much more waiting to be discovered.
+- **Frontend (React)**
+  - Dashboard & control panel.
+  - Product browsing and shopping cart.
+  - Checkout workflow with confirmation pages.
+  - Order history and supplier management.
+  - Responsive design with custom styling.
+
+- **Backend (Node.js + Express)**
+  - REST API defined under `server/routes/`.
+  - Manages user data, authentication, and checkout operations.
+  - Environment variables handled with `.env`.
+
+- **State Management**
+  - Context API (`GlobalProvider.js`) for shared state across components.
+
+- **User Experience**
+  - Consistent navigation across the app.
+  - Success modals and error handling.
+  - Clean, responsive UI with reusable components.
+
+---
+
+## Project Structure
+```
+group-assignment/
+│── loginPage/              # Static HTML prototype (Login.html)
+│── my-app/                 # React frontend
+│   ├── src/
+│   │   ├── Components/     # Core UI components
+│   │   ├── Pages/          # Signup page and related views
+│   │   ├── App.js          # Main app entry
+│   │   ├── GlobalProvider.js  # Context provider
+│   │   └── styles.css      # Global styles
+│── server/                 # Node.js backend
+│   ├── main.js             # Server entry point
+│   ├── routes/             # API routes
+│   └── package.json
+│── documents/              # Requirements and design docs
+│── README.md               # Project readme
+```
 
 ---
 
-### Bootstrap Components Used in the Project
+## Tech Stack
+- **Frontend**: React.js, JavaScript, CSS  
+- **Backend**: Node.js, Express.js  
+- **Package Management**: npm  
+- **Environment Config**: dotenv  
+- **Testing**: React Testing Library
 
-This document provides an overview of the bootstrap components used in the project and their descriptions.
+---
+
+## Installation & Setup
+
+### Backend Setup
+```bash
+cd server
+npm install
+npm start
+```
+
+### Frontend Setup
+```bash
+cd my-app
+npm install
+npm start
+```
+
+The application will be available at:  
+```
+http://localhost:3000
+```
 
 ---
 
-## Bootstrap Components Table
-| **Component**    | **Description**                                                                 |
-|-----------------|-------------------------------------------------------------------------------|
-| **Breadcrumb**  | Displays a navigation hierarchy for better user experience.                 |
-| **Navbar**      | Provides a responsive navigation bar for site-wide navigation.              |
-| **Dropdown**    | Enables toggleable dropdown menus inside the navbar and other elements.     |
-| **Accordion**   | Creates collapsible sections for organizing content efficiently.            |
-| **Carousel**    | A slideshow component for cycling through elements like images or text.     |
-| **Card**        | A flexible content container for displaying product details.                |
-| **Buttons**     | Styled button elements for user interaction (e.g., login, add to cart).     |
-| **Badge**       | Displays numerical indicators or labels inside other components.            |
-| **Collapse**    | Hides or shows content dynamically when triggered (used in navbar, accordion). |
-| **Progress Bar**| Provides a visual representation of task completion or loading state.      |
-| **Offcanvas**   | A hidden sidebar menu or panel that appears on user action.                |
-| **Modal**       | A pop-up dialog box for user prompts or additional content.                |
-| **Forms**       | Input fields for login authentication (username, password, checkboxes).    |
-| **Typography**  | Bootstrap classes used for text styling and layout spacing.                |
+## Usage
+- Create an account through the signup page or log in as an existing user.  
+- Browse products and add them to the shopping cart.  
+- Complete the checkout process and receive confirmation.  
+- View past orders and supplier information.  
 
 ---
-## How to use
-To start react
-In your vsCode editor: 1.cd your/assignment/location/group-assignment/my-app
-2.npm start
-You might want to install react before you do this.
-all assets are in my-app/public and all frontend files are in my-app/src
-Backends files in group-assignment/server
-## Dependencies
-- **Bootstrap 5 (CDN)**
-- **Bootstrap Icons (CDN)**
+
+## Future Enhancements
+- Integration with a database (MongoDB/MySQL) for persistent storage.  
+- Role-based dashboards for suppliers, admins, and customers.  
+- Enhanced validation and error reporting.  
+- Deployment on cloud hosting platforms (Heroku, Vercel, AWS).  
