@@ -5,6 +5,7 @@ import { Container, Grid, Card, CardContent, CardMedia, Typography, Button, Box 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
+import { API_URL } from './config';
 import { AppContext } from "./GlobalProvider";
 import { Link } from "react-router-dom";
 function NavItem() {
@@ -31,7 +32,7 @@ function SearchBar() {
    
   const handleSearch = async (e) => {
     e.preventDefault();
-    const response = await axios.get('http://localhost:8000/search', {
+    const response = await axios.get(`${API_URL}/search`, {
       params: { name }
     });
     navigate('/result', { state: { results: response.data } });
@@ -81,7 +82,7 @@ const ResultPage = () => {
 			setToken(storedToken);
 
 			axios
-				.get("http://localhost:8000/profile", {
+				.get(`${API_URL}/profile`, {
 					headers: {
 						Authorization: `Bearer ${storedToken}`,
 					},

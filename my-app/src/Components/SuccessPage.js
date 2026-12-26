@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import SuccessModal from "./SuccessModal";
 import axios from "axios";
+import { API_URL } from "../config";
 
 const SuccessPage = () => {
 	const [showModal, setShowModal] = useState(true);
@@ -14,7 +15,7 @@ const SuccessPage = () => {
 
 				console.log("save order to db");
 				// Save order to DB after successful payment
-				await axios.post("http://localhost:8000/create/order", {
+				await axios.post(`${API_URL}/create/order`, {
 					productLists: currentOrder.productList,
 					userEmail: sessionStorage.getItem("userEmail"),
 					date: new Date().toLocaleDateString("en-CA"), // e.g. 2024-04-20

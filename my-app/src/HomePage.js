@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import Search from "./Search";
 import axios from "axios";
+import { API_URL } from "./config";
 import second from "./";
 import { AppContext } from "./GlobalProvider";
 // import { products } from "./model/products";
@@ -25,7 +26,7 @@ function SearchBar() {
 	const handleSearch = async (e) => {
 		e.preventDefault();
 
-		const response = await axios.get("http://localhost:8000/search", {
+		const response = await axios.get(`${API_URL}/search`, {
 			params: { name },
 		});
 
@@ -95,7 +96,7 @@ function HomePage() {
 			setToken(storedToken);
 
 			axios
-				.get("http://localhost:8000/profile", {
+				.get(`${API_URL}/profile`, {
 					headers: {
 						Authorization: `Bearer ${storedToken}`,
 					},
@@ -184,7 +185,7 @@ function HomePage() {
 
 	const getAllProducts = async () => {
 		try {
-			const response = await axios.get("http://localhost:8000/products");
+			const response = await axios.get(`${API_URL}/products`);
 			let products = response.data.products;
 			console.log("products", products);
 

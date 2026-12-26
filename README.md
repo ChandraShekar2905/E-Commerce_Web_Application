@@ -65,14 +65,51 @@ group-assignment/
 
 ## Installation & Setup
 
-### Backend Setup
+### Prerequisites
+- Node.js 20 or later
+- A MongoDB Atlas account and a Stripe account (both free)
+
+### 1. Create a MongoDB Atlas cluster
+1. Sign up at [mongodb.com/atlas](https://www.mongodb.com/atlas) and create a free cluster.
+2. Under **Database Access**, create a database user with a password.
+3. Under **Network Access**, add your current IP address.
+4. Choose **Connect > Drivers** and copy the connection string. Add a database name before the `?`, for example `...mongodb.net/ecommerce?retryWrites=true&w=majority`. URL-encode any special characters in the password.
+
+### 2. Get Stripe test keys
+In the [Stripe Dashboard](https://dashboard.stripe.com/test/apikeys), switch to test mode and copy the **publishable** and **secret** keys. Both must come from the same account.
+
+### 3. Configure environment variables
+```bash
+cp server/.env.example server/.env
+cp my-app/.env.example my-app/.env
+```
+
+| File | Variable | Required | Description |
+|---|---|---|---|
+| `server/.env` | `MONGODB_URI` | Yes | Atlas connection string |
+| `server/.env` | `STRIPE_SECRET_KEY` | Yes | Stripe test secret key |
+| `server/.env` | `JWT_SECRET` | Yes | Random string that signs login tokens |
+| `my-app/.env` | `REACT_APP_STRIPE_PUBLISHABLE_KEY` | For checkout | Stripe test publishable key |
+| `my-app/.env` | `REACT_APP_API_URL` | No | Backend URL, defaults to `http://localhost:8000` |
+| `my-app/.env` | `REACT_APP_EMAILJS_*` | No | [EmailJS](https://www.emailjs.com) IDs for order confirmation emails |
+
+Generate a value for `JWT_SECRET`:
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+The `.env` files are ignored by Git. Never commit them.
+
+### 4. Start the backend
 ```bash
 cd server
 npm install
-npm start
+npm run starts
 ```
+The server runs on port 8000. If a required variable is missing, it exits and names the variable.
 
-### Frontend Setup
+### 5. Start the frontend
+In a second terminal:
 ```bash
 cd my-app
 npm install
@@ -82,6 +119,12 @@ npm start
 The application will be available at:  
 ```
 http://localhost:3000
+```
+
+### 6. Load sample products (optional)
+A new database has no products. With the [MongoDB Database Tools](https://www.mongodb.com/docs/database-tools/) installed, run this from the project root for each `products copy*.json` file in `my-app/src/model/`:
+```bash
+mongoimport --uri "<your MONGODB_URI>" --collection products --jsonArray --file "my-app/src/model/products copy.json"
 ```
 
 ---

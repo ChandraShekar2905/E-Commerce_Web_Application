@@ -117,9 +117,9 @@ export default function Checkout() {
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     const userEmail = userInfo?.email;
 	console.log(userEmail);
-    const SERVICE_ID = "REDACTED";
-    const TEMPLATE_ID = "REDACTED";
-    const USER_ID = "REDACTED";
+    const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+    const USER_ID = process.env.REACT_APP_EMAILJS_USER_ID;
 
     if (!currentOrder || !Array.isArray(currentOrder.productList)) {
       console.error("Invalid order data:", currentOrder);

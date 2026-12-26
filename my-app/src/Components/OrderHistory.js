@@ -17,6 +17,7 @@ import { AppContext } from "../GlobalProvider";
 // import { orders } from "../model/orderHistory";
 import ExpandableCard from "./ExpandableCard.js";
 import axios from "axios";
+import { API_URL } from "../config";
 
 export default function OrderHistory() {
 	const {
@@ -37,7 +38,7 @@ export default function OrderHistory() {
 
 	const getUserOrders = async () => {
 		try {
-			const response = await axios.get("http://localhost:8000/orders", {
+			const response = await axios.get(`${API_URL}/orders`, {
 				params: { email: userEmail },
 			});
 			const orders = response.data;

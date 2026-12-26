@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../../config";
 import "./SignupPage.css";
 
 const SignupPage = () => {
   const navigate = useNavigate();
-  const apiUrl = "http://localhost:8000"; 
+  const apiUrl = API_URL; 
 
   const [formData, setFormData] = useState({
     name: "",

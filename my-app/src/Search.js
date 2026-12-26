@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_URL } from './config';
 import { TextField, Button, Container, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
@@ -12,7 +13,7 @@ const Search = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     
-      const response = await axios.get('http://localhost:8000/search', { name });
+      const response = await axios.get(`${API_URL}/search`, { name });
    
  
 

@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useContext } from "react";
 import { Modal, Button } from "react-bootstrap";
 import axios from "axios";
+import { API_URL } from "../config";
 import { AppContext } from "../GlobalProvider";
 
 export default function ExpandableCard({
@@ -52,7 +53,7 @@ export default function ExpandableCard({
 
 	const updateRefundStatus = async (email, orderId, isRefundable) => {
 		try {
-			const res = await axios.put("http://localhost:8000/update/refund", {
+			const res = await axios.put(`${API_URL}/update/refund`, {
 				email: email,
 				orderId: orderId,
 				refundable: isRefundable,

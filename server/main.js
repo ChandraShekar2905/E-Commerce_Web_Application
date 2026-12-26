@@ -1,5 +1,5 @@
 
-require("dotenv").config();
+const config = require("./config");
 const express = require("express");
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
@@ -31,7 +31,7 @@ app.use("/images", express.static("images")); // make Express server expose the 
 
 app.use("/assets", express.static(path.join(__dirname, "../assets")));
 mongoose.connect(
-	"REDACTED",
+	config.mongodbUri,
 	{}
 );
 const userSchema = new mongoose.Schema({
@@ -480,7 +480,7 @@ const authenticateToken = (req, res, next) => {
 		return res.sendStatus(401);
 	}
 
-	jwt.verify(token, "REDACTED", (err, decoded) => {
+	jwt.verify(token, config.jwtSecret, (err, decoded) => {
 		if (err) {
 			return res.sendStatus(403);
 		}
@@ -513,7 +513,7 @@ app.post("/Login", async (req, res) => {
 		return res.status(401).json({ error: "invalid password" });
 	}
 
-	const token = jwt.sign({ id: user._id, name: user.name }, "REDACTED", {
+	const token = jwt.sign({ id: user._id, name: user.name }, config.jwtSecret, {
 		expiresIn: "1h",
 	});
 	return res.status(200).json({
@@ -558,7 +558,7 @@ const authenticateToken = (req, res, next) => {
 		return res.sendStatus(401);
 	}
 
-	jwt.verify(token, "REDACTED", (err, decoded) => {
+	jwt.verify(token, config.jwtSecret, (err, decoded) => {
 		if (err) {
 			return res.sendStatus(403);
 		}

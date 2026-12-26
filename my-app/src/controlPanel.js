@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_URL } from './config';
 
 const CrudPage = () => {
   const [mode, setMode] = useState('user');
@@ -19,11 +20,11 @@ const CrudPage = () => {
   const handleCreate = async () => {
     try {
       if (mode === 'user') {
-        const response = await axios.post('http://localhost:8000/createU', formData);
+        const response = await axios.post(`${API_URL}/createU`, formData);
       
         setResults([response.data]);
       } else {
-        const response = await axios.post('http://localhost:8000/createP', formData);
+        const response = await axios.post(`${API_URL}/createP`, formData);
         setResults([response.data]);
       }
       setFormData({});
@@ -36,10 +37,10 @@ const CrudPage = () => {
   const handleSearch = async () => {
     try {
       if (mode === 'user') {
-        const response = await axios.get('http://localhost:8000/searchU', { params: { name: searchQuery } });
+        const response = await axios.get(`${API_URL}/searchU`, { params: { name: searchQuery } });
         setResults(response.data.user ? [response.data.user] : []);
       } else {
-        const response = await axios.get('http://localhost:8000/searchP', { params: { name: searchQuery } });
+        const response = await axios.get(`${API_URL}/searchP`, { params: { name: searchQuery } });
         setResults(response.data.product ? [response.data.product] : []);
       }
     } catch (error) {
@@ -52,9 +53,9 @@ const CrudPage = () => {
     try {
       let response;
       if (mode === 'user') {
-        response = await axios.put('http://localhost:8000/updateU', formData);
+        response = await axios.put(`${API_URL}/updateU`, formData);
       } else {
-        response = await axios.put('http://localhost:8000/updateP', formData);
+        response = await axios.put(`${API_URL}/updateP`, formData);
       }
       setResults(results.map(item => item.id === response.data.id ? response.data : item));
       setEditingItem(null);
@@ -68,9 +69,9 @@ const CrudPage = () => {
   const handleDelete = async (name) => {
     try {
       if (mode === 'user') {
-        await axios.delete('http://localhost:8000/deleteU', { data: { name } });
+        await axios.delete(`${API_URL}/deleteU`, { data: { name } });
       } else {
-        await axios.delete('http://localhost:8000/deleteP', { data: { name } });
+        await axios.delete(`${API_URL}/deleteP`, { data: { name } });
       }
       setResults(results.filter(item => item.name !== name));
     } catch (error) {
